@@ -5,10 +5,11 @@
 [build.environment]
   SECRETS_SCAN_ENABLED = "false"
 
-# En production, la base est mise à jour avant la compilation. Si une migration
+# En production, la base et le mot de passe admin (ADMIN_EMAIL, ADMIN_PASSWORD)
+# sont mis à jour avant la compilation. Si une de ces étapes
 # échoue, la publication s'arrête et la version en ligne reste en place.
 [context.production]
-  command = "npx prisma migrate deploy && npm run build"
+  command = "npx prisma migrate deploy && npm run db:admin && npm run build"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"

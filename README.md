@@ -23,3 +23,7 @@ Le seed crée cinq catégories, deux clients de départ (seulement si la table e
 Les images téléversées sont stockées dans Netlify Blobs (store `uploads`). En local, lancer le site avec `netlify dev` pour bénéficier de l’émulation de Blobs. La base contient les catégories, les clients et les messages de contact.
 
 Les tables `Project` et `ProjectImage` existent toujours dans la base, mais le site ne les utilise plus.
+
+## Mise en ligne
+
+Chaque envoi sur `main` publie le site sur Netlify. Avant la compilation, les migrations sont appliquées et le compte `ADMIN_EMAIL` reçoit le mot de passe `ADMIN_PASSWORD` des variables d'environnement Netlify. Pour changer ce mot de passe, modifier la variable puis relancer une publication.
