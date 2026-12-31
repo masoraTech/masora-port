@@ -1,6 +1,6 @@
 # Portfolio Masora Technologies
 
-Portfolio réalisé avec Next.js, Prisma et PostgreSQL : galerie de projets, filtres par catégorie, fiches projet, formulaire de contact et espace `/admin` protégé par mot de passe pour gérer les projets et consulter les messages. La page d’accueil synchronise également son carrousel de projets avec Neon Realtime.
+Site de Masora Technologies réalisé avec Next.js, Prisma et PostgreSQL : présentation des expertises, section « Nos clients », formulaire de contact et espace `/admin` protégé par mot de passe pour gérer les clients et consulter les messages.
 
 ## Lancer en local
 
@@ -18,8 +18,8 @@ Portfolio réalisé avec Next.js, Prisma et PostgreSQL : galerie de projets, fil
 
 Les fichiers générés en développement sont isolés dans `.next-dev`, séparément du build de production dans `.next`. Après une mise à jour de `next.config.mjs`, redémarrer le serveur de développement.
 
-Le seed crée cinq catégories et le compte admin configuré dans `.env`, mais aucun projet ni message de contact. Le mot de passe est stocké sous forme hachée.
+Le seed crée cinq catégories, deux clients de départ (seulement si la table est vide) et le compte admin configuré dans `.env`, mais aucun message de contact. Le mot de passe est stocké sous forme hachée.
 
-Les images téléversées sont stockées dans Netlify Blobs (store `uploads`). En local, lancer le site avec `netlify dev` pour bénéficier de l’émulation de Blobs. La base contient les projets, les catégories et les messages de contact.
+Les images téléversées sont stockées dans Netlify Blobs (store `uploads`). En local, lancer le site avec `netlify dev` pour bénéficier de l’émulation de Blobs. La base contient les catégories, les clients et les messages de contact.
 
-La configuration `neon.ts` active Realtime sur la branche liée. Après `neon deploy`, définissez `NEXT_PUBLIC_NEON_REALTIME_URL` avec la valeur de `NEON_REALTIME_URL` dans `.env.local` et dans l’environnement d’hébergement. Gardez `NEON_REALTIME_SECRET` côté serveur uniquement.
+Les tables `Project` et `ProjectImage` existent toujours dans la base, mais le site ne les utilise plus.

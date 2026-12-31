@@ -7,3 +7,8 @@
 !.env.example
 /.next-dev
 /.next-preview
+
+#Fichiers envoyés en local
+/uploads
+
+*.tsbuildinfo

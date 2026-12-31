@@ -1,21 +1,29 @@
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { Anybody } from "next/font/google";
+import "./tokens.css";
 import "./globals.css";
 
-const display = Sora({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-mono" });
+const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anybody", display: "swap" });
 
 export const metadata = {
   title: "Masora Technologies | Solutions numériques pour les entreprises",
-  description: "Découvrez les projets de Masora Technologies : développement web et mobile, solutions ERP et accompagnement numérique.",
-  icons: { icon: "/masora_technologies_icon.png" },
+  description: "Masora Technologies : développement web et mobile, solutions ERP et accompagnement numérique.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32" },
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
+  manifest: "/site.webmanifest",
 };
 
-export const viewport = { themeColor: "#07080d" };
+export const viewport = { themeColor: "#eef2fb" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="fr" className={`${GeistSans.variable} ${anybody.variable}`}>
       <body>{children}</body>
     </html>
   );

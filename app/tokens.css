@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Masora — design tokens
+   Source unique de l'identité : modifier ici, jamais dans les composants.
+
+   Règle de couleur : papier et encre occupent tout. Le bleu électrique est
+   réservé au curseur, c'est-à-dire à l'endroit où il se passe quelque chose.
+
+   À garder égal à --paper : `themeColor` (app/layout.tsx) et
+   public/site.webmanifest.
+   ========================================================================== */
+
+:root {
+  /* Couleurs */
+  --paper: #eef2fb;
+  --paper-light: #f7f9fe;     /* surface posée : panneaux, champs, survols */
+  --paper-deep: #e5ebf7;      /* bande en retrait */
+  --white: #fafbff;           /* blanc teinté, jamais pur */
+  --ink: #0e1b3d;
+  --ink-2: #15244c;           /* second plan sur encre */
+  --accent: #2563ff;
+  --accent-light: #6c97ff;    /* accent sur fond encre */
+  --muted: #475579;           /* texte secondaire sur papier */
+  --muted-on-ink: #b7c4e6;
+  --line: rgb(14 27 61 / .14);
+  --line-strong: rgb(14 27 61 / .56);   /* contour des champs et contrôles */
+  --line-on-ink: rgb(250 251 255 / .16);
+  --placeholder: #5d6b92;
+  --success: #0b6b43;
+  --success-bg: #d5f3e3;
+  --danger: #b3203b;
+  --danger-bg: #fbe0e5;
+
+  --chart-1: #2563ff;
+  --chart-2: #0e1b3d;
+  --chart-3: #9db8ff;
+  --chart-4: #5a6a94;
+  --chart-5: #1b3fa8;
+  --chart-6: #7d93c8;
+
+  /* Typographie : Anybody (largeur variable 50-150 %) pour l'accroche,
+     Geist pour la lecture. L'écart de taille est volontairement extrême. */
+  --font-display: var(--font-anybody), "Arial Narrow", sans-serif;
+  --font-body: var(--font-geist-sans), system-ui, sans-serif;
+  --narrow: 62%;
+  --regular: 100%;
+  --wide: 150%;
+  /* Plus le titre est grand, plus il est léger */
+  --weight-xl: 560;
+  --weight-l: 600;
+  --weight-s: 640;
+  --weight-stretched: 460;    /* titre survolé : il s'élargit et s'affine */
+  --weight-medium: 500;       /* boutons, libellés, liens importants */
+  --track-xl: -.004em;
+  --track-wide: -.03em;
+  --track-l: -.004em;
+  --track-label: .05em;
+  --leading: 1.65;
+  --leading-lead: 1.6;
+
+  --text-label: .8125rem;
+  --text-sm: .875rem;
+  --text-base: 1.0625rem;
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+  --title-s: clamp(1.625rem, 2.2vw, 2.125rem);
+  --title-m: clamp(2.375rem, 4.7vw, 4.5rem);
+  --title-l: clamp(3.25rem, 9.4vw, 9.5rem);
+
+  /* Formes : tout est droit, sauf l'épaule, reprise de l'arche du « m » */
+  --radius: 4px;
+  --shoulder: 4px 20px 4px 4px;
+  --shoulder-l: 0 clamp(4rem, 12vw, 11rem) 0 0;
+
+  /* Filets : un pixel. Le filet d'encre est réservé à ce qui structure. */
+  --rule: 1px solid var(--line);
+  --rule-strong: 1px solid var(--ink);
+  --rule-control: 1px solid var(--line-strong);
+  --rule-on-ink: 1px solid var(--line-on-ink);
+
+  /* Profondeur : larges, diffuses, teintées d'encre ou de bleu */
+  --shadow-soft: 0 24px 64px -24px rgb(14 27 61 / .18);
+  --glow: 0 0 28px 10px rgb(37 99 255 / .55), 0 0 72px 32px rgb(37 99 255 / .32);
+  --glow-soft: 0 0 24px 6px rgb(37 99 255 / .22), 0 0 56px 20px rgb(37 99 255 / .12);
+
+  /* L'arche du « m », en trait fin. Trois apparitions, pas davantage. */
+  --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none' stroke='%23fafbff' stroke-opacity='.2'%3E%3Cpath d='M.5 600V300a299.5 299.5 0 0 1 599 0v300M100.500 600V300a199.500 199.500 0 0 1 399 0v300M200.500 600V300a99.500 99.500 0 0 1 199 0v300'/%3E%3C/svg%3E");
+  --arch-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none' stroke='%230e1b3d' stroke-opacity='.2'%3E%3Cpath d='M.5 600V300a299.5 299.5 0 0 1 599 0v300M100.500 600V300a199.500 199.500 0 0 1 399 0v300M200.500 600V300a99.500 99.500 0 0 1 199 0v300'/%3E%3C/svg%3E");
+
+  /* Espacements */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --gutter: clamp(20px, 3.2vw, 52px);
+  --header: 76px;
+  /* Trois hauteurs de section, pour que le rythme varie */
+  --section-s: clamp(72px, 8vw, 128px);
+  --section: clamp(96px, 12vw, 184px);
+  --section-l: clamp(120px, 16vw, 248px);
+
+  /* Mouvement : net, sans rebond */
+  --snap: cubic-bezier(.6, .05, .1, 1);
+  --soft: cubic-bezier(.3, .1, .15, 1);
+  --fast: .28s;
+  --slow: .6s;
+
+  color-scheme: light;
+}

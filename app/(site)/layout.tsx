@@ -1,32 +1,26 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
-import TimedSplash from "@/components/TimedSplash";
-import MotionLayer from "@/components/MotionLayer";
-import { getCategories } from "@/lib/queries";
+import { getCategories, getClients } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const categories = await getCategories();
+  const [categories, clients] = await Promise.all([getCategories(), getClients()]);
   return (
     <>
-      <TimedSplash />
-      <MotionLayer />
-      <Navbar categories={categories.map((c) => ({ name: c.name, slug: c.slug }))} />
+      <Navbar categories={categories.map((c) => ({ name: c.name, slug: c.slug }))} hasClients={clients.length > 0} />
       {children}
       <footer className="site-footer">
         <div className="footer-content">
           <div className="footer-company">
-            <Link href="/" className="footer-brand" aria-label="Masora Technologies, accueil">
-              <img className="footer-wordmark" src="/masora-logo-blanc.png" alt="Masora Technologies" />
-            </Link>
             <p>Nous concevons des solutions numériques utiles, fiables et adaptées aux ambitions de votre entreprise.</p>
             <span className="footer-location"><i /> À vos côtés, de l’idée au lancement.</span>
           </div>
           <nav className="footer-column" aria-label="Navigation de pied de page">
             <h2>Navigation</h2>
             <Link href="/">Accueil</Link>
-            <Link href="/#services">Réalisations</Link>
+            <Link href="/#services">Services</Link>
+            {clients.length > 0 && <Link href="/clients">Nos clients</Link>}
             <Link href="/contact">Contact</Link>
           </nav>
           <nav className="footer-column footer-expertise" aria-label="Nos expertises">
@@ -74,6 +68,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </Link>
           </div>
         </div>
+        <Link href="/" className="footer-brand" aria-label="Masora Technologies, accueil">
+          <img src="/masora-logo.svg" alt="" />
+        </Link>
       </footer>
     </>
   );

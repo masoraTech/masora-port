@@ -5,24 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 type Category = { name: string; slug: string };
-type IconName = "home" | "work" | "categories" | "contact";
 
-function NavigationIcon({ name, className = "" }: { name: IconName; className?: string }) {
-  const paths: Record<IconName, React.ReactNode> = {
-    home: <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" /><path d="M9 21v-7h6v7" /></>,
-    work: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" /></>,
-    categories: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
-    contact: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>,
-  };
-
-  return (
-    <svg className={`nav-icon nav-icon-${name} ${className}`} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      {paths[name]}
-    </svg>
-  );
-}
-
-export default function Navbar({ categories }: { categories: Category[] }) {
+export default function Navbar({ categories, hasClients }: { categories: Category[]; hasClients: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
@@ -107,8 +91,9 @@ export default function Navbar({ categories }: { categories: Category[] }) {
   }, [open]);
 
   const homeActive = pathname === "/" && !selectedCategory && activeHash !== "#services";
-  const projectsActive = (pathname === "/" && activeHash === "#services") || pathname === "/projects" || pathname.startsWith("/projects/");
+  const servicesActive = pathname === "/" && activeHash === "#services";
   const contactActive = pathname === "/contact";
+  const clientsActive = pathname.startsWith("/clients");
   const categoryActive = pathname === "/" && Boolean(selectedCategory);
   const selectCategory = (slug: string) => {
     setSelectedCategory(slug);
@@ -119,8 +104,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
     <>
       <header className={`top${scrolled ? " is-scrolled" : ""}`} id="top">
         <Link href="/" className="brand" aria-label="Masora Technologies, accueil">
-          <span className="brand-icon"><img src="/masora_technologies_icon.png" alt="" /></span>
-          <img src="/masora-logo-blanc.png" alt="Masora Technologies" className="brand-img" />
+          <img src="/masora-logo-encre.svg" alt="Masora Technologies" className="brand-img" />
         </Link>
 
         <nav className="top-controls" aria-label="Navigation principale">
@@ -133,11 +117,11 @@ export default function Navbar({ categories }: { categories: Category[] }) {
             aria-expanded={open}
             aria-controls="main-navigation"
           >
+            <span aria-hidden="true">Menu</span>
             <i /><i /><i />
           </button>
         </nav>
       </header>
-      <div className="top-spacer" aria-hidden="true" />
 
       <button
         className={`scrim${open ? " on" : ""}`}
@@ -163,7 +147,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
         }}
       >
         <div className="drawer-heading">
-          <img src="/masora_technologies_icon.png" alt="Masora Technologies" />
+          <img src="/masora-logo.svg" alt="Masora Technologies" />
           <button ref={closeRef} className="x" type="button" onClick={() => closeMenu(true)} aria-label="Fermer le menu">×</button>
         </div>
 
@@ -178,7 +162,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
             className={homeActive ? "is-active" : undefined}
             aria-current={homeActive ? "page" : undefined}
           >
-            <NavigationIcon name="home" />Accueil
+            Accueil
           </Link>
           <Link
             href="/#services"
@@ -187,10 +171,10 @@ export default function Navbar({ categories }: { categories: Category[] }) {
               setActiveHash("#services");
               closeMenu();
             }}
-            className={projectsActive ? "is-active" : undefined}
-            aria-current={projectsActive ? "page" : undefined}
+            className={servicesActive ? "is-active" : undefined}
+            aria-current={servicesActive ? "page" : undefined}
           >
-            <NavigationIcon name="work" />Réalisations
+            Services
           </Link>
 
           <div className={`drawer-category${categoriesOpen ? " is-open" : ""}`}>
@@ -201,7 +185,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
               aria-controls="category-navigation"
               onClick={() => setCategoriesOpen((value) => !value)}
             >
-              <span><NavigationIcon name="categories" />Catégories</span>
+              <span>Expertises</span>
               <svg className="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
             <div
@@ -229,6 +213,20 @@ export default function Navbar({ categories }: { categories: Category[] }) {
             </div>
           </div>
 
+          {hasClients && (
+            <Link
+              href="/clients"
+              onClick={() => {
+                setSelectedCategory(null);
+                closeMenu();
+              }}
+              className={clientsActive ? "is-active" : undefined}
+              aria-current={clientsActive ? "page" : undefined}
+            >
+              Nos clients
+            </Link>
+          )}
+
           <Link
             href="/contact"
             onClick={() => {
@@ -238,7 +236,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
             className={contactActive ? "is-active" : undefined}
             aria-current={contactActive ? "page" : undefined}
           >
-            <NavigationIcon name="contact" />Contact
+            Contact
           </Link>
         </nav>
 
