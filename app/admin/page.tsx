@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export default async function Admin() {
+  await requireAdmin();
   const [clients, categoryCount, messages] = await Promise.all([
     db.client.findMany({ select: { active: true } }),
     db.category.count(),

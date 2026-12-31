@@ -1,39 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
-
-async function isValidSessionToken(token: string | undefined, secret: string | undefined) {
-  if (!token || !secret) return false;
-
-  const match = /^([1-9]\d*)\.(\d{10})\.([a-f0-9]{64})$/.exec(token);
-  if (!match) return false;
-
-  const [, adminId, expiresAt, signature] = match;
-  if (Number(expiresAt) <= Math.floor(Date.now() / 1000)) return false;
-
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["verify"],
-  );
-  const signatureBytes = Uint8Array.from(signature.match(/.{2}/g)!, (byte) => Number.parseInt(byte, 16));
-  return crypto.subtle.verify(
-    "HMAC",
-    key,
-    signatureBytes,
-    new TextEncoder().encode(`${adminId}.${expiresAt}`),
-  );
-}
+import { COOKIE, readSessionToken } from "@/lib/session";
 
 export async function middleware(req: NextRequest) {
-  if (req.nextUrl.pathname.startsWith("/admin/login")) return NextResponse.next();
-  if (await isValidSessionToken(req.cookies.get("admin_session")?.value, process.env.AUTH_SECRET)) {
-    return NextResponse.next();
+  const { pathname } = req.nextUrl;
+  const token = req.cookies.get(COOKIE)?.value;
+  const session = await readSessionToken(token);
+
+  let res: NextResponse;
+  if (session || pathname === "/admin/login") {
+    res = NextResponse.next();
+  } else if (pathname.startsWith("/api/")) {
+    res = NextResponse.json({ error: "Session expirée ou absente." }, { status: 401 });
+  } else {
+    const login = `/admin/login${token ? "?expired=1" : ""}`;
+    res = req.headers.has("next-action")
+      // Une action serveur attend cet en-tête pour changer de page.
+      ? new NextResponse(null, { status: 401, headers: { "x-action-redirect": "/admin/login?expired=1" } })
+      : NextResponse.redirect(new URL(login, req.url), req.method === "GET" || req.method === "HEAD" ? 307 : 303);
   }
-  const url = req.nextUrl.clone();
-  url.pathname = "/admin/login";
-  url.search = "";
-  return NextResponse.redirect(url);
+
+  if (token && !session) res.cookies.set(COOKIE, "", { path: "/", maxAge: 0, httpOnly: true, sameSite: "lax" });
+  res.headers.set("Cache-Control", "private, no-store");
+  return res;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/api/admin/:path*"] };

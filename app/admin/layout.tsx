@@ -1,19 +1,22 @@
 import "./admin.css";
 import Link from "next/link";
-import { isAdmin } from "@/lib/auth";
+import { getAdminSession } from "@/lib/auth";
 import { logout } from "./actions";
+import SessionTimer from "./SessionTimer";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const session = await getAdminSession();
   return (
     <>
+      {session && <SessionTimer expiresAt={session.expiresAt} />}
       <header className="adm">
         <Link className="adm-brand" href="/" aria-label="Masora Technologies, voir le site">
           <img src="/masora-symbole-sombre.svg" alt="" />
           <span>Masora <b>Admin</b></span>
         </Link>
-        {isAdmin() && (
+        {session && (
           <>
             <nav className="adm-nav" aria-label="Navigation du tableau de bord">
               <Link href="/admin">Tableau de bord</Link>

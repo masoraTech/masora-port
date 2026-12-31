@@ -11,7 +11,7 @@ type Props = { params: { slug: string } };
 
 const getVisibleClient = cache(async (slug: string) => {
   const client = await db.client.findUnique({ where: { slug } });
-  return client && (client.active || isAdmin()) ? client : null;
+  return client && (client.active || (await isAdmin())) ? client : null;
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

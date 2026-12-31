@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import ClientList from "./ClientList";
 
@@ -13,6 +14,7 @@ const MESSAGES: Record<string, string> = {
 };
 
 export default async function AdminClients({ searchParams }: { searchParams: { ok?: string } }) {
+  await requireAdmin();
   const clients = await db.client.findMany({
     orderBy: [{ position: "asc" }, { id: "asc" }],
     select: { id: true, name: true, slug: true, logoUrl: true, tagline: true, active: true },

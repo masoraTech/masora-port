@@ -1,7 +1,11 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
 import ClientForm from "../ClientForm";
 
-export default function NewClient() {
+export const dynamic = "force-dynamic";
+
+export default async function NewClient() {
+  await requireAdmin();
   return (
     <main className="admin admin-clients">
       <Link href="/admin/clients">← Retour aux clients</Link>

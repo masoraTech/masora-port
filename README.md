@@ -5,7 +5,7 @@ Site de Masora Technologies réalisé avec Next.js, Prisma et PostgreSQL : prés
 ## Lancer en local
 
 1. Utiliser une base PostgreSQL nommée `portfolio` ou le projet Neon lié dans `.neon`.
-2. Copier `.env.example` vers `.env` et renseigner `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (au moins 12 caractères) et un `AUTH_SECRET` aléatoire. Pour Neon, `DATABASE_URL` est l’URL poolée de l’application et `DATABASE_URL_UNPOOLED` l’URL directe des migrations Prisma.
+2. Copier `.env.example` vers `.env` et renseigner `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (au moins 12 caractères) et un `JWT_SECRET` aléatoire (32 caractères minimum). La session admin est un JWT signé avec cette clé ; elle expire 20 minutes après la connexion (`SESSION_MAX_AGE` dans `lib/session.ts`). Pour Neon, `DATABASE_URL` est l’URL poolée de l’application et `DATABASE_URL_UNPOOLED` l’URL directe des migrations Prisma.
 3. Installer les dépendances avec `npm install`.
 4. Appliquer les migrations et créer les catégories par défaut :
 

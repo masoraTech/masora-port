@@ -44,7 +44,7 @@ async function freeSlug(base: string, id: number) {
 }
 
 export async function saveClient(_: ClientFormState, fd: FormData): Promise<ClientFormState> {
-  requireAdmin();
+  await requireAdmin();
   const errors: ClientFormState["errors"] = {};
   const id = Number(fd.get("id")) || 0;
   const existing = id ? await db.client.findUnique({ where: { id } }) : null;
@@ -111,7 +111,7 @@ export async function saveClient(_: ClientFormState, fd: FormData): Promise<Clie
 }
 
 export async function toggleClient(fd: FormData) {
-  requireAdmin();
+  await requireAdmin();
   const id = Number(fd.get("id")) || 0;
   const client = await db.client.findUnique({ where: { id } });
   if (!client) redirect(LIST);
@@ -121,7 +121,7 @@ export async function toggleClient(fd: FormData) {
 }
 
 export async function deleteClient(fd: FormData) {
-  requireAdmin();
+  await requireAdmin();
   const id = Number(fd.get("id")) || 0;
   const client = await db.client.findUnique({ where: { id } });
   if (!client) redirect(LIST);
@@ -132,7 +132,7 @@ export async function deleteClient(fd: FormData) {
 }
 
 export async function reorderClients(ids: number[]) {
-  requireAdmin();
+  await requireAdmin();
   if (!Array.isArray(ids) || !ids.every(Number.isInteger)) return;
   await db.$transaction(ids.map((id, position) => db.client.updateMany({ where: { id }, data: { position } })));
   refresh();
